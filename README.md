@@ -39,7 +39,7 @@ Finance Tracker is a backend application designed to help users record and organ
 
 1. Clone the repository
 ```bash
-   git clone https://github.com/yourusername/finance-tracker.git
+   git clone https://github.com/sanyalankita12/finance-tracker.git
    cd finance-tracker
 ```
 
