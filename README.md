@@ -3,7 +3,7 @@
 ---
 
 ## Overview
-Finance Tracker is a backend application designed to help users record and organize their daily expenses, making it easy to track where their money is spent. It provides a clean and efficient REST API for managing expense records, categories, and spending history. Built with FastAPI, SQLAlchemy, and PostgreSQL, the project follows a scalable and maintainable backend architecture.
+Finance Tracker is a backend application designed to help users record and organize their daily expenses, making it easy to track where their money is spent. It provides a clean and efficient REST API . Built with FastAPI, SQLAlchemy, and PostgreSQL, the project follows a scalable and maintainable backend architecture.
 
 **Note**: This project is actively being developed. Future updates will include advanced financial management features such as budgeting, spending analytics, financial insights, reports, and additional tools to provide a more complete personal finance management experience.
 
@@ -99,6 +99,6 @@ Finance Tracker is a backend application designed to help users record and organ
 
 ## Author
 
-Ankita Sanyal — [GitHub](https://github.com/sanyalankita12) | [LinkedIn](www.linkedin.com/in/ankitasanyal12)
+Ankita Sanyal — [GitHub](https://github.com/sanyalankita12) | [LinkedIn](https://www.linkedin.com/in/ankitasanyal12)
 
 ---
