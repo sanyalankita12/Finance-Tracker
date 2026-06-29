@@ -19,6 +19,8 @@ Finance Tracker is a backend application designed to help users record and organ
 - Input validation using Pydantic
 - Secure credentials management using environment variables
 - Interactive API documentation via Swagger UI
+- Delete an Expense Field by ID.
+- Update any Expense Field by ID.
 ---
 
 ## Tech Stack
@@ -51,7 +53,7 @@ Finance Tracker is a backend application designed to help users record and organ
 3. Create a `.env` file in the root directory
 4. Run the app
 ```bash
-   uvicorn main:app --reload
+   uvicorn run:app --host 127.0.0.1 --port 8000 --reload
 ```
 
 5. Open `http://127.0.0.1:8000/docs` in your browser
@@ -66,6 +68,9 @@ Finance Tracker is a backend application designed to help users record and organ
 | GET | `/tracker` | View all expenses |
 | GET | `/summary?month=6&year=2026` | Get total spent in a month |
 | GET | `/monthly_details?month=6&year=2026` | Get date-wise breakdown for a month |
+| DELETE | /tracker/{id} | Delete an expense by ID |
+| PUT    | /tracker/{id} | Update an expense by ID |
+
 
 ---
 
@@ -85,6 +90,11 @@ Finance Tracker is a backend application designed to help users record and organ
 4.Monthly Summary
 ![Swagger UI](screenshots/monthly_details.png)
 
+5.Delete Expense
+![Swagger UI](screenshots/delete.png)
+
+6.Update Expense
+![Swagger UI](screenshots/update.png)
 ---
 
 ## Future Scope
@@ -93,7 +103,7 @@ Finance Tracker is a backend application designed to help users record and organ
 - User authentication with JWT
 - Expense categories (food, transport, shopping etc.)
 - Weekly and yearly summaries
-- Delete and update expense records
+
 
 ---
 

@@ -8,6 +8,8 @@ import models
 import database
 from sqlalchemy import extract
 
+from schemas import TrackerUpdate
+
 app=FastAPI()
 
 database.Base.metadata.create_all(bind=engine)
@@ -40,3 +42,28 @@ def monthly_details(month:int,year:int,db:Session=Depends(get_db)):
         extract('year', models.Tracker.date_time) == year
     ).all()
     return db_tracker
+
+@app.delete("/tracker/{id}")
+def delete_expense(id:int,db:Session=Depends(get_db)):
+    db_tracker=db.query(models.Tracker).filter(models.Tracker.id==id).first()
+    if db_tracker:
+        db.delete(db_tracker)
+        db.commit()
+        return "Expense deleted successfully"
+    else:
+        return "Expense not found"
+
+@app.put("/tracker/{id}")
+def update(id:int,tracker:TrackerUpdate,db:Session=Depends(get_db)):
+    db_tracker=db.query(models.Tracker).filter(models.Tracker.id==id).first()
+    if db_tracker:
+        if tracker.merchant_name is not None:
+            db_tracker.merchant_name = tracker.merchant_name
+        if tracker.amount is not None:
+            db_tracker.amount=tracker.amount
+        if tracker.date_time is not None:
+            db_tracker.date_time=tracker.date_time
+        db.commit()
+        return  "Expense updated successfully"
+    else:
+        return "Expense not found"
