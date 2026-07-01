@@ -21,6 +21,7 @@ Finance Tracker is a backend application designed to help users record and organ
 - Interactive API documentation via Swagger UI
 - Delete an Expense Field by ID.
 - Update any Expense Field by ID.
+- Categorize expenses with predefined categories (Food, Grocery, Transport, Shopping, Bills, Entertainment, Health, Other)
 ---
 
 ## Tech Stack
@@ -53,7 +54,7 @@ Finance Tracker is a backend application designed to help users record and organ
 3. Create a `.env` file in the root directory
 4. Run the app
 ```bash
-   uvicorn run:app --host 127.0.0.1 --port 8000 --reload
+   uvicorn run:app --host 127.0.0.1 --port 8001 --reload
 ```
 
 5. Open `http://127.0.0.1:8000/docs` in your browser
@@ -62,14 +63,14 @@ Finance Tracker is a backend application designed to help users record and organ
 
 ## API Endpoints
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/tracker` | Add a new expense |
-| GET | `/tracker` | View all expenses |
-| GET | `/summary?month=6&year=2026` | Get total spent in a month |
-| GET | `/monthly_details?month=6&year=2026` | Get date-wise breakdown for a month |
-| DELETE | /tracker/{id} | Delete an expense by ID |
-| PUT    | /tracker/{id} | Update an expense by ID |
+| Method | Endpoint | Description                                        |
+|--------|----------|----------------------------------------------------|
+| POST | `/tracker` | Add a new expense with category                    |
+| GET | `/tracker` | View all expenses                                  |
+| GET | `/summary?month=6&year=2026` | Get total spent in a month                         |
+| GET | `/monthly_details?month=6&year=2026` | Get date-wise breakdown for a month                |
+| DELETE | /tracker/{id} | Delete an expense by ID                            |
+| PUT    | /tracker/{id} | Update an expense by ID ,also updates the category |
 
 
 ---
@@ -79,10 +80,10 @@ Finance Tracker is a backend application designed to help users record and organ
 > Swagger UI — Interactive API Documentation
 >
 1.View Details
-![Swagger UI](screenshots/view_details.png)
+![Swagger UI](screenshots/display.png)
 
 2.Add Expense
-![Swagger UI](screenshots/tracker_add_expense.png)
+![Swagger UI](screenshots/add_expense.png)
 
 3.View Total of The selected Month
 ![Swagger UI](screenshots/summary.png)
@@ -94,14 +95,14 @@ Finance Tracker is a backend application designed to help users record and organ
 ![Swagger UI](screenshots/delete.png)
 
 6.Update Expense
-![Swagger UI](screenshots/update.png)
+![Swagger UI](screenshots/Update.png)
+
 ---
 
 ## Future Scope
 
 - Auto-import expenses from apps like Blinkit, Swiggy, and Zomato via API integration
 - User authentication with JWT
-- Expense categories (food, transport, shopping etc.)
 - Weekly and yearly summaries
 
 

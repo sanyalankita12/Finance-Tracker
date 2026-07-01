@@ -1,14 +1,14 @@
-#To run: uvicorn run:app --host 127.0.0.1 --port 8000 --reload
-
-from fastapi import FastAPI,Depends
+#To run: uvicorn run:app --host 127.0.0.1 --port 8001 --reload
+from fastapi import FastAPI,Depends,Request
 from sqlalchemy.orm import Session
 import schemas
 from database import session,engine,get_db
 import models
 import database
 from sqlalchemy import extract
-
 from schemas import TrackerUpdate
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 
 app=FastAPI()
 
@@ -63,7 +63,16 @@ def update(id:int,tracker:TrackerUpdate,db:Session=Depends(get_db)):
             db_tracker.amount=tracker.amount
         if tracker.date_time is not None:
             db_tracker.date_time=tracker.date_time
+        if tracker.category is not None:
+            db_tracker.category=tracker.category
         db.commit()
         return  "Expense updated successfully"
     else:
         return "Expense not found"
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request: Request, exc: RequestValidationError):
+    return JSONResponse(
+        status_code=422,
+        content={"message": "Kindly select from the given category"},
+    )
