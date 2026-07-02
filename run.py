@@ -9,6 +9,7 @@ from sqlalchemy import extract
 from schemas import TrackerUpdate
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from datetime import datetime
 
 app=FastAPI()
 
@@ -26,22 +27,14 @@ def display_tracker(db:Session=Depends(get_db)):
     return db_tracker
 
 
-@app.get("/summary")
-def search(month:int,year:int,db:Session=Depends(get_db)):
-    db_tracker=db.query(models.Tracker).filter(
-        extract('month', models.Tracker.date_time) == month,
-        extract('year', models.Tracker.date_time) == year
-    ).all()
-    total=sum([tracker.amount for tracker in db_tracker])
-    return total
-
 @app.get("/monthly_details")
 def monthly_details(month:int,year:int,db:Session=Depends(get_db)):
     db_tracker=db.query(models.Tracker).filter(
         extract('month', models.Tracker.date_time) == month,
         extract('year', models.Tracker.date_time) == year
     ).all()
-    return db_tracker
+    total = sum([tracker.amount for tracker in db_tracker])
+    return {"total": total, "expenses": db_tracker}
 
 @app.delete("/tracker/{id}")
 def delete_expense(id:int,db:Session=Depends(get_db)):
@@ -76,3 +69,19 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
         status_code=422,
         content={"message": "Kindly select from the given category"},
     )
+
+@app.get("/yearly_details")
+def yearly_details(year:int,db:Session=Depends(get_db)):
+    db_tracker=db.query(models.Tracker).filter(
+        extract('year',models.Tracker.date_time) == year,
+    ).all()
+    total = sum([tracker.amount for tracker in db_tracker])
+    return {"total": total, "expenses": db_tracker}
+
+@app.get("/range")
+def expenses_by_range(start_date:datetime,end_date:datetime,db:Session=Depends(get_db)):
+    db_tracker=db.query(models.Tracker).filter(
+        models.Tracker.date_time.between(start_date, end_date)
+    ).all()
+    total = sum([tracker.amount for tracker in db_tracker])
+    return {"total": total, "expenses": db_tracker}

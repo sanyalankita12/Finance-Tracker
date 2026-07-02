@@ -63,14 +63,16 @@ Finance Tracker is a backend application designed to help users record and organ
 
 ## API Endpoints
 
-| Method | Endpoint | Description                                        |
-|--------|----------|----------------------------------------------------|
-| POST | `/tracker` | Add a new expense with category                    |
-| GET | `/tracker` | View all expenses                                  |
-| GET | `/summary?month=6&year=2026` | Get total spent in a month                         |
-| GET | `/monthly_details?month=6&year=2026` | Get date-wise breakdown for a month                |
-| DELETE | /tracker/{id} | Delete an expense by ID                            |
-| PUT    | /tracker/{id} | Update an expense by ID ,also updates the category |
+| Method | Endpoint                             | Description                                       |
+|--------|--------------------------------------|---------------------------------------------------|
+| POST   | `/tracker`                           | Add a new expense with category                   |
+| GET    | `/tracker`                           | View all expenses                                 |
+| GET    | `/summary?month=6&year=2026`         | Get total spent in a month                        |
+| GET    | `/monthly_details?month=6&year=2026` | Get date-wise breakdown for a month               |
+| DELETE | /tracker/{id}                        | Delete an expense by ID                           |
+| PUT    | /tracker/{id}                        | Update an expense by ID ,also updates the category |
+| GET    | /yearly_details                      | Get all expenses and total for a year                          |
+| GET    | /range                               | Get expenses and total between two dates                        |
 
 
 ---
@@ -85,17 +87,20 @@ Finance Tracker is a backend application designed to help users record and organ
 2.Add Expense
 ![Swagger UI](screenshots/add_expense.png)
 
-3.View Total of The selected Month
-![Swagger UI](screenshots/summary.png)
+3.Monthly Summary
+![Swagger UI](screenshots/monthly_details_with_sum.png)
 
-4.Monthly Summary
-![Swagger UI](screenshots/monthly_details.png)
-
-5.Delete Expense
+4.Delete Expense
 ![Swagger UI](screenshots/delete.png)
 
-6.Update Expense
-![Swagger UI](screenshots/Update.png)
+5.Update Expense
+![Swagger UI](screenshots/update.png)
+
+6.Yearly Summary
+![Swagger UI](screenshots/yearly_details_with_sum.png)
+
+7.Expenses by range
+![Swagger UI](screenshots/expenses_by_range.png)
     
 ---
 
@@ -103,8 +108,6 @@ Finance Tracker is a backend application designed to help users record and organ
 
 - Auto-import expenses from apps like Blinkit, Swiggy, and Zomato via API integration
 - User authentication with JWT
-- Weekly and yearly summaries
-
 
 ---
 
