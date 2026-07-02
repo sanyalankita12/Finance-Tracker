@@ -96,7 +96,7 @@ Finance Tracker is a backend application designed to help users record and organ
 
 6.Update Expense
 ![Swagger UI](screenshots/Update.png)
-
+    
 ---
 
 ## Future Scope
