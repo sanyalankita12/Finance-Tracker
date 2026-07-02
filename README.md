@@ -22,6 +22,9 @@ Finance Tracker is a backend application designed to help users record and organ
 - Delete an Expense Field by ID.
 - Update any Expense Field by ID.
 - Categorize expenses with predefined categories (Food, Grocery, Transport, Shopping, Bills, Entertainment, Health, Other)
+- View Yearly details with total expenditure.
+- View expenses by entering start date and end date.
+
 ---
 
 ## Tech Stack
