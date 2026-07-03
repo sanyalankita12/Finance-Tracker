@@ -11,5 +11,10 @@ class Tracker(Base):
     amount=Column(Float)
     category=Column(Enum('Food', 'Grocery', 'Transport','Shopping','Bills','Entertainment','Health','Other', name='category_enum'), default='Other')
 
+class User(Base):
 
+    __tablename__='user'
 
+    id=Column(Integer,primary_key=True)
+    username=Column(String,unique=True,index=True)
+    password=Column(String,index=True)

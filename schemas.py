@@ -1,7 +1,10 @@
 from pydantic import BaseModel,Field
 from datetime import datetime, timezone, timedelta
-from typing import Optional
+from typing import Optional,Annotated
 from enum import Enum
+from fastapi import Depends
+from sqlalchemy.sql.annotation import Annotated
+from database import get_db
 
 IST = timezone(timedelta(hours=5, minutes=30))
 
@@ -27,3 +30,12 @@ class TrackerUpdate(BaseModel):
     amount: Optional[float] = None
     date_time: Optional[datetime] = None
     category: Optional[CategoryEnum] = None
+
+class User(BaseModel):
+    username: str
+    password: str
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str
+

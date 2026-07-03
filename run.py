@@ -1,6 +1,7 @@
 #To run: uvicorn run:app --host 127.0.0.1 --port 8001 --reload
 from fastapi import FastAPI,Depends,Request
 from sqlalchemy.orm import Session
+import auth
 import schemas
 from database import session,engine,get_db
 import models
@@ -10,22 +11,24 @@ from schemas import TrackerUpdate
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from datetime import datetime
+import traceback
 
 app=FastAPI()
 
 database.Base.metadata.create_all(bind=engine)
 
-@app.post("/tracker")
-def add_expense(tracker:schemas.Tracker,db:Session=Depends(get_db)):
-    db.add(models.Tracker(**tracker.model_dump()))
-    db.commit()
-    return "Amount added successfully"
 
-@app.get("/tracker")
+@app.get("/")
 def display_tracker(db:Session=Depends(get_db)):
     db_tracker=db.query(models.Tracker).all()
     return db_tracker
 
+
+@app.post("/add")
+def add_expense(tracker:schemas.Tracker,db:Session=Depends(get_db)):
+    db.add(models.Tracker(**tracker.model_dump()))
+    db.commit()
+    return "Amount added successfully"
 
 @app.get("/monthly_details")
 def monthly_details(month:int,year:int,db:Session=Depends(get_db)):
@@ -85,3 +88,14 @@ def expenses_by_range(start_date:datetime,end_date:datetime,db:Session=Depends(g
     ).all()
     total = sum([tracker.amount for tracker in db_tracker])
     return {"total": total, "expenses": db_tracker}
+
+@app.post("/register")
+def register_user(user:schemas.User, db : Session=Depends(get_db)):
+    db_user=db.query(models.User).filter(user.username == models.User.username).first()
+    if db_user:
+        return {"message": "User already exists"}
+    else:
+        db.add(models.User(username=user.username,password=auth.hash_password(user.password)))
+        db.commit()
+        return {"message": "User created successfully"}
+
